@@ -1,0 +1,26 @@
+services:
+  holder1:
+    build: .
+    command: ./horcrux-holder 1 141 3001
+    ports:
+      - "3001:3001"
+
+  holder2:
+    build: .
+    command: ./horcrux-holder 2 181 3002
+    ports:
+      - "3002:3002"
+
+  holder3:
+    build: .
+    command: ./horcrux-holder 3 243 3003
+    ports:
+      - "3003:3003"
+
+  vault:
+    build: .
+    command: ./horcrux-vault
+    depends_on:
+      - holder1
+      - holder2
+      - holder3

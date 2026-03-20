@@ -1,0 +1,16 @@
+[package]
+name = "horcrux"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+[workspace]
+members = [
+    "crates/horcrux-core",
+    "crates/horcrux-holder",
+    "crates/horcrux-vault",
+    "crates/horcrux-cli",
+]
+resolver = "2"
+
